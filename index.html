@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dash Dino</title>
+    <link rel="stylesheet" href="styles.css?v=2">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="game-area" aria-label="Dash Dino game">
+        <div class="topbar">
+          <div>
+            <h1>Thangu The Dino</h1>
+            <p>Jump the hazards. Chase the longest run.</p>
+          </div>
+          <div class="scoreboard" aria-live="polite">
+            <span>Score <strong id="score">00000</strong></span>
+            <span>Best <strong id="best">00000</strong></span>
+          </div>
+        </div>
+
+        <canvas id="game" width="960" height="360" aria-label="Running dinosaur canvas"></canvas>
+
+        <div class="controls">
+          <button id="startButton" type="button">Start</button>
+          <button id="soundButton" type="button" aria-pressed="true">Sound On</button>
+          <span>Space / Up / Tap to jump</span>
+        </div>
+      </section>
+    </main>
+
+    <script src="game.js?v=14"></script>
+  </body>
+</html>

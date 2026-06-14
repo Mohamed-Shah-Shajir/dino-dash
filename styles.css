@@ -1,0 +1,186 @@
+:root {
+  color-scheme: dark;
+  --ink: #f6f0df;
+  --muted: #b8c1ba;
+  --panel: #152026;
+  --panel-2: #0d1318;
+  --line: #35505a;
+  --accent: #f0c54f;
+  --accent-2: #6bd0ba;
+  --danger: #f06a5f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 50% -10%, rgba(107, 208, 186, 0.18), transparent 34rem),
+    linear-gradient(180deg, #091116 0%, #151216 100%);
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.game-area {
+  width: min(1040px, 100%);
+  background: linear-gradient(180deg, rgba(21, 32, 38, 0.94), rgba(13, 19, 24, 0.94));
+  border: 1px solid rgba(107, 208, 186, 0.18);
+  border-radius: 8px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.36);
+  padding: 18px;
+}
+
+.topbar,
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2.45rem);
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.scoreboard {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.scoreboard span {
+  min-width: 112px;
+  text-align: right;
+}
+
+.scoreboard strong {
+  display: inline-block;
+  min-width: 52px;
+  color: var(--accent);
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 8 / 3;
+  margin: 18px 0;
+  background: #0b171d;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  image-rendering: pixelated;
+  touch-action: manipulation;
+}
+
+.controls {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+button {
+  min-width: 104px;
+  min-height: 42px;
+  border: 1px solid rgba(246, 240, 223, 0.18);
+  border-radius: 6px;
+  background: #213037;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+button:first-child {
+  background: var(--accent);
+  color: #19140a;
+  border-color: #f7dc82;
+}
+
+button:hover {
+  filter: brightness(1.08);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+@media (max-width: 680px) {
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .shell {
+    min-height: 100dvh;
+    padding: 0;
+    place-items: stretch;
+  }
+
+  .game-area {
+    width: 100%;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 14px;
+  }
+
+  .topbar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .controls {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .scoreboard {
+    justify-content: flex-start;
+  }
+
+  .scoreboard span {
+    min-width: 96px;
+    text-align: left;
+  }
+
+  canvas {
+    flex: 1;
+    min-height: 0;
+    aspect-ratio: auto;
+    margin: 12px 0;
+  }
+
+  button {
+    width: 100%;
+  }
+}
